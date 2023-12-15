@@ -18,4 +18,13 @@ Problème: Le site web interne de l'entreprise qui vous consulte a toujours ét�
 - ***www:*** On va donc lancer apache sur la machine www avec apache2ctl start et voir ce qu'il se passe
 <br><img width="490" alt="Capture d’écran 2023-12-15 à 21 22 12" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/031c3586-d63e-407f-b714-443b1ca1d831">
 <br> Le lancement d'apache ne fonctionne pas et nous retourne qu'il y a un problème dans la config.
-<br> On va donc aller voir dans les fichiers de configuration pour voir ou se trouve le problème.
+<br> On va donc aller voir dans les fichiers de configuration pour voir ou se trouve le problème. Premièrement, on voit que le dossier mods-enabled n'existe pas.
+
+### Description du problème 1
+- Suite aux diagnostics ci desssus, on peut voir que le premier est que le dossiers mods-enabled n'existe pas alors que celui-ci contient les modules d'apache, apache2 ne peut donc pas se lancer.
+
+
+### Résolution du probème 1
+- Pour résoudre ce premier problème, on va créer le répertoire mods-enables et on va avec entre les commandes a2enmod mpm_prefork et
+a2enmod authz_core pour charger les modules nécessaire.
+<br><img width="525" alt="Capture d’écran 2023-12-15 à 22 58 11" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/eb63141d-9831-4b86-97ac-6c17cecd4ffa">
