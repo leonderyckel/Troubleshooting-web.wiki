@@ -1,1 +1,21 @@
-Léon de Ryckel 15/12/2023
+Léon de Ryckel 15/12/2023 2TL2
+# Scénario 1
+Problème: Le site web interne de l'entreprise qui vous consulte a toujours été accessible via www.formation.lab ou bien 192.168.0.4. Malheureusement, ce site n'est plus accessible aujourd'hui. Pourriez-vous jeter un coup d'œil afin de trouver une solution au problème?
+
+# Collecte des symptômes/Outils utilisé
+- On va d'abord activer le dhcp pour que le poste client puisse avoir une adresse ip et ensuite on va activer les services dns (résolveur et soa) et allumer toutes les machines
+- ***ping***: La commande ping sert à vérifier la connectivité réseau entre deux hôtes du meme réseau ou non. Etant donné que l'employe se plaint de ne plus avoir accès au site on va essayer si on peut se connecter avec un ping depuis la machine client sur l'url www.formation.lab. 
+<br><img width="718" alt="Capture d’écran 2023-12-15 à 21 05 41" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/3d0f8a09-af0d-42a9-9b58-f38e3770301f">
+<br> On voit bien que ca marche parfaitement.Comme on pouvait s'y attendre, le problème ne réside donc pas dans la connectivité entre le poste client et le serveur.
+- ***links:*** links permet d'ouvrir un site en lui donnant son url. On va donc faire un links depuis le poste client http://www.formation.lab pour voir si une page web veut bien s'ouvrir mais en imaginant bien que ce ne sera pas le cas ehe ce serait trop beau et il n'y aurait donc pas de problème.
+<br><img width="470" alt="Capture d’écran 2023-12-15 à 21 12 23" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/d9dd4d12-2862-4f42-ad1d-ab2b26f92890">
+<br> Comme on pouvait s'y attendre, links ne marche pas sur le site interne et nous dit que la connexion est refusé.
+
+- ***Wireshark:*** Pour aller plus loin, on va analyser ce qu'il se passe sur le www quand on fait le links ci dessus. 
+<br><img width="1364" alt="Capture d’écran 2023-12-15 à 21 36 20" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/25dfc530-95fb-4c6c-8e12-25ff7b1e3b8c">
+<br> Ici, on voit les requetes tcp ou le poste client essaye d'ouvrir la connexion et on voit directement les flags RST/ACK. Ces flags sont utilisés pour fermer une connexion de manière abrupte et envoyé depuis la machine www (192.168.0.4)
+
+- ***www:*** On va donc lancer apache sur la machine www avec apache2ctl start et voir ce qu'il se passe
+<br><img width="490" alt="Capture d’écran 2023-12-15 à 21 22 12" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/031c3586-d63e-407f-b714-443b1ca1d831">
+<br> Le lancement d'apache ne fonctionne pas et nous retourne qu'il y a un problème dans la config.
+<br> On va donc aller voir dans les fichiers de configuration pour voir ou se trouve le problème.
