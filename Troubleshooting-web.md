@@ -19,12 +19,20 @@ Problème: Le site web interne de l'entreprise qui vous consulte a toujours ét�
 <br><img width="490" alt="Capture d’écran 2023-12-15 à 21 22 12" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/031c3586-d63e-407f-b714-443b1ca1d831">
 <br> Le lancement d'apache ne fonctionne pas et nous retourne qu'il y a un problème dans la config.
 <br> On va donc aller voir dans les fichiers de configuration pour voir ou se trouve le problème. Premièrement, on voit que le dossier mods-enabled n'existe pas.
+<br> Ensuite on voit que apache écoute sur le port 8080
+<br><img width="547" alt="Capture d’écran 2023-12-16 à 15 25 52" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/8e9d88ed-6f9b-45d8-8f39-22d4bdb4de92">
+<br> Ce port n'est pas vraiment adapté à la façon dont on veut utiliser apache. Normalement on utilise le port 80 pour utiliser http par défaut et ne pas avoir à préciser le port quand on entre l'url depuis un poste.
+
 
 ### Description du problème 1
 - Suite aux diagnostics ci desssus, on peut voir que le premier est que le dossiers mods-enabled n'existe pas alors que celui-ci contient les modules d'apache, apache2 ne peut donc pas se lancer.
+- On peut voir aussi que le fichier apache2.conf n'est pas configurer de la bonne manière, le port précisé n'est pas correct.
 
 
 ### Résolution du probème 1
-- Pour résoudre ce premier problème, on va créer le répertoire mods-enables et on va avec entre les commandes a2enmod mpm_prefork et
+- Pour résoudre ce premier problème, on va créer le répertoire mods-enabled et on va avec entrer les commandes a2enmod mpm_prefork et
 a2enmod authz_core pour charger les modules nécessaire.
 <br><img width="525" alt="Capture d’écran 2023-12-15 à 22 58 11" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/eb63141d-9831-4b86-97ac-6c17cecd4ffa">
+
+# Scénario 2
+- Problème: La page d'accueil du site web interne de l'entreprise qui vous consulte a toujours été accessible depuis www.formation.lab ou encore 192.168.0.4. Aujourd'hui, ce lien ne donne plus de résultats.... Étrange car le site reste pourtant accessible via 192.168.0.4/index.html.  Qu'a-t-il pu se passer ?
