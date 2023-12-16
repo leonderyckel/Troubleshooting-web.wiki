@@ -7,7 +7,7 @@ Problème: Le site web interne de l'entreprise qui vous consulte a toujours ét�
 - ***ping***: La commande ping sert à vérifier la connectivité réseau entre deux hôtes du meme réseau ou non. Etant donné que l'employe se plaint de ne plus avoir accès au site on va essayer si on peut se connecter avec un ping depuis la machine client sur l'url www.formation.lab. 
 <br><img width="718" alt="Capture d’écran 2023-12-15 à 21 05 41" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/3d0f8a09-af0d-42a9-9b58-f38e3770301f">
 <br> On voit bien que ca marche parfaitement.Comme on pouvait s'y attendre, le problème ne réside donc pas dans la connectivité entre le poste client et le serveur.
-- ***links:*** links permet d'ouvrir un site en lui donnant son url. On va donc faire un links depuis le poste client http://www.formation.lab pour voir si une page web veut bien s'ouvrir mais en imaginant bien que ce ne sera pas le cas ehe ce serait trop beau et il n'y aurait donc pas de problème.
+- ***links:*** links permet d'ouvrir un site en lui donnant son url. On va donc faire un links depuis le poste client links http://www.formation.lab pour voir si une page web veut bien s'ouvrir mais en imaginant bien que ce ne sera pas le cas ehe ce serait trop beau et il n'y aurait donc pas de problème.
 <br><img width="470" alt="Capture d’écran 2023-12-15 à 21 12 23" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/d9dd4d12-2862-4f42-ad1d-ab2b26f92890">
 <br> Comme on pouvait s'y attendre, links ne marche pas sur le site interne et nous dit que la connexion est refusé.
 
