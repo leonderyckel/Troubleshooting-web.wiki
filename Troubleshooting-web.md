@@ -18,18 +18,16 @@ Problème: Le site web interne de l'entreprise qui vous consulte a toujours ét�
 - ***www:*** On va donc lancer apache sur la machine www avec apache2ctl start et voir ce qu'il se passe
 <br><img width="490" alt="Capture d’écran 2023-12-15 à 21 22 12" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/031c3586-d63e-407f-b714-443b1ca1d831">
 <br> Le lancement d'apache ne fonctionne pas et nous retourne qu'il y a un problème dans la config.
-<br> On va donc aller voir dans les fichiers de configuration pour voir ou se trouve le problème. Premièrement, on voit que le dossier mods-enabled n'existe pas.
+<br> On va donc aller voir dans les fichiers de configuration pour voir ou se trouve le problème. On voit que le dossier mods-enabled n'existe pas.
 
 
 ### Description du problème 1
-- Suite aux diagnostics ci desssus, on peut voir que le premier est que le dossiers mods-enabled n'existe pas alors que celui-ci contient les modules d'apache, apache2 ne peut donc pas se lancer.
+- Suite aux diagnostics ci desssus, on peut voir que le problème est que le serveur apache ne veut pas se lancer du au fait qu'il manque le dossiers mods-enabled alors que celui-ci contient des modules essentiel à apache, apache2 ne peut donc pas se lancer.
 
 ### Résolution du probème 1
 - Pour résoudre ce premier problème, on va créer le répertoire mods-enabled et on va avec entrer les commandes a2enmod mpm_prefork,
 a2enmod authz_core, a2enmod dir, a2enmod mime pour charger les modules nécessaire.
-<br><img width="525" alt="Capture d’écran 2023-12-15 à 22 58 11" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/eb63141d-9831-4b86-97ac-6c17cecd4ffa">
-- Ensuite, On va modifier le fichier apache2.conf et changer le port 8080 en port 80 pour pouvoir utiliser le protocle http par défaut.
-<br><img width="717" alt="Capture d’écran 2023-12-16 à 15 32 58" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/fbaacf00-f595-42e8-8755-0aa297bdb169">
+
 
 ### Collecte des symptômes/Outils utilisé du problème 2
 - Après avoir fait les modifications ci-dessus, on va lancer le serveur apache2 qui se lance sans problème cette fois-ci et on va réessayer de faire un links sur http://www.formation.lab
@@ -51,8 +49,6 @@ Après avoir régler les problèmes pour qu'apache puisse se lancer, on se rend 
 <br><img width="479" alt="Capture d’écran 2023-12-16 à 19 23 39" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/4faa7049-f29f-474c-a17b-0ecace589e32">
 - On va ensuite refaire un links http://www.formation.lab et on voit que désormais la page s'ouvre bien avec un message de confirmation!
 <br><img width="709" alt="Capture d’écran 2023-12-16 à 19 24 20" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/f250815c-168c-47e2-ac44-789050dcc250">
-
-
 
 
 # Scénario 2
