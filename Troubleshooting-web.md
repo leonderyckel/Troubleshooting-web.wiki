@@ -7,24 +7,24 @@ Problème: Le site web interne de l'entreprise qui vous consulte a toujours ét�
 - ***ping***: La commande ping sert à vérifier la connectivité réseau entre deux hôtes du meme réseau ou non. Etant donné que l'employe se plaint de ne plus avoir accès au site on va essayer si on peut se connecter avec un ping depuis la machine client sur l'url www.formation.lab. 
 <br><img width="718" alt="Capture d’écran 2023-12-15 à 21 05 41" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/3d0f8a09-af0d-42a9-9b58-f38e3770301f">
 <br> On voit bien que ca marche parfaitement.Comme on pouvait s'y attendre, le problème ne réside donc pas dans la connectivité entre le poste client et le serveur.
-- ***links:*** links permet d'ouvrir un site en lui donnant son url. On va donc faire un links depuis le poste client links http://www.formation.lab pour voir si une page web veut bien s'ouvrir mais en imaginant bien que ce ne sera pas le cas ehe ce serait trop beau et il n'y aurait donc pas de problème.
+- ***links:*** links permet d'ouvrir un site en lui donnant son url. On va donc faire un links depuis le poste client links http://www.formation.lab pour voir si une page web veut bien s'ouvrir mais en imaginant bien que ce ne sera pas le cas car il n'y aurait donc pas de problème ehe :)
 <br><img width="470" alt="Capture d’écran 2023-12-15 à 21 12 23" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/d9dd4d12-2862-4f42-ad1d-ab2b26f92890">
 <br> Comme on pouvait s'y attendre, links ne marche pas sur le site interne et nous dit que la connexion est refusé.
 
 - ***Wireshark:*** Wireshark permet d'analyser les différents paquets envoyer sur une interface réseau. Pour aller plus loin, on va analyser ce qu'il se passe sur le www quand on fait le links ci dessus. 
 <br><img width="1364" alt="Capture d’écran 2023-12-15 à 21 36 20" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/25dfc530-95fb-4c6c-8e12-25ff7b1e3b8c">
-<br> Ici, on voit les requetes tcp ou le poste client essaye d'ouvrir la connexion et on voit directement les flags RST/ACK. Ces flags sont utilisés pour fermer une connexion de manière abrupte et envoyé depuis la machine www (192.168.0.4)
+<br> Ici, on voit les requêtes tcp où le poste client essaye d'ouvrir la connexion et on voit directement les flags RST/ACK. Ces flags sont utilisés pour fermer une connexion de manière abrupte et envoyé depuis la machine www (192.168.0.4)
 
 - ***www:*** On va donc lancer apache sur la machine www avec apache2ctl start et voir ce qu'il se passe
 <br><img width="490" alt="Capture d’écran 2023-12-15 à 21 22 12" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/031c3586-d63e-407f-b714-443b1ca1d831">
 <br> Le lancement d'apache ne fonctionne pas et nous retourne qu'il y a un problème dans la config.
-<br> On va donc aller voir dans les fichiers de configuration pour voir ou se trouve le problème. On voit que le dossier mods-enabled n'existe pas.
+<br> On va donc aller voir dans les fichiers de configuration pour voir ou se trouve le problème. On voit directement que le dossier mods-enabled n'existe pas.
 
 
 ### Description du problème 1
-- Suite aux diagnostics ci desssus, on peut voir que le problème est que le serveur apache ne veut pas se lancer du au fait qu'il manque le dossiers mods-enabled alors que celui-ci contient des modules essentiel à apache, apache2 ne peut donc pas se lancer.
+- Suite aux diagnostics ci dessus, on peut voir que le problème est que le serveur apache ne peut pas se lancer à cause au fait qu'il manque le dossier mods-enabled alors que celui-ci contient des modules essentiel à apache, apache2 ne peut donc pas se lancer.
 
-### Résolution du probème 1
+### Résolution du problème 1
 - Pour résoudre ce premier problème, on va créer le répertoire mods-enabled et on va avec entrer les commandes a2enmod mpm_prefork,
 a2enmod authz_core, a2enmod dir, a2enmod mime pour charger les modules nécessaire.
 
@@ -35,14 +35,14 @@ a2enmod authz_core, a2enmod dir, a2enmod mime pour charger les modules nécessai
 <br> On voit que ca ne marche toujours pas, la connexion est refusé de nouveau. 
 
 -***Netstat:*** On va donc faire un netstat -a sur la machine www pour voir ce qu'il s'y passe. La commande netstat -a est utilisée pour afficher tous les sockets en écoute ainsi que toutes les connexions établies sur le serveur. Cette commande va nous permettre aussi de voir sur quel port apache écoute.
- <br><img width="710" alt="Capture d’écran 2023-12-16 à 19 02 05" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/e1ec5b67-a17e-4f6a-a131-4760a2230b60">
-<br> On voit bien qu'il y a un problème car apache n'écoute pas sur http (port 80) mais sur http-alt (port 8080). Le links ne peut donc pas marcher car il utilise le protocole http, protcole sur lequel apache n'écoute pas.
+<br><img width="710" alt="Capture d’écran 2023-12-16 à 19 02 05" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/e1ec5b67-a17e-4f6a-a131-4760a2230b60">
+<br> On voit bien qu'il y a un problème car apache n'écoute pas sur http (port 80) mais sur http-alt (port 8080). Le links ne peut donc pas marcher car il utilise le protocole http (port 80 par défaut), protocole sur lequel apache n'écoute pas.
 <br> On va vérifier cela en allant dans le fichier de configuration /etc/apache2/apache2.conf
 <br><img width="487" alt="Capture d’écran 2023-12-16 à 19 23 21" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/58af2949-efdd-414c-8faa-ee4901f77cb1">
-On voit que c'est le port 8080 qui est inscrit ce qui confirme bien la réponse du nestat -a
+<br>On voit que c'est le port 8080 qui est inscrit ce qui confirme bien la réponse du netstat -a
 
 ### Description du problème 2
-Après avoir régler les problèmes pour qu'apache puisse se lancer, on se rend compte que le links ne marche toujours pas. Suite aux nouveau diagnostic ci-dessus, on se rend compte qu'apache n'écoute pas sur le port 80 mais sur un autre port, le links ne peut donc pas marcher quand on fait un http://www.formation.lab car il va utiliser le protocole http utilise port 80 par défaut.
+Après avoir régler les problèmes pour qu'apache puisse se lancer, on se rend compte que le links ne marche toujours pas. Suite aux nouveau diagnostic ci-dessus, on se rend compte qu'apache n'écoute pas sur le port 80 mais sur un autre port, le links ne peut donc pas marcher quand on fait un http://www.formation.lab car il va utiliser le protocole http utilise le port 80 par défaut.
 
 ### Résolution du probème 2
 - Pour régler cela on va donc aller modifier le fichier de configuration apache2.conf . On va changer le 8080 par 80 
@@ -62,14 +62,14 @@ Après avoir régler les problèmes pour qu'apache puisse se lancer, on se rend 
 <br> On nous dit que l'url n'a pas été trouvé sur le serveur.
 -***Wireshark:*** On va donc utiliser wireshark qui permet de voir en détail les erreurs qu'il y a avec des paquets.
 <br><img width="838" alt="Capture d’écran 2023-12-16 à 21 58 35" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/824fd5e9-dafa-4a96-af91-239f0a26c0bd">
-<br> On voit dans le paquet http que le serveur ne trouve pas l'adresse et nous renvoie une erreur 404
+<br> On voit dans le paquet http que le serveur ne trouve pas l'adresse et nous renvoie la page html de l'erreur 404
 
 ### Description du problème
-- Le problème se situe donc dans le fait que quand on tappe l'addresse http://www.formation.lab , le serveur ne nous renvoie pas par défaut vers la page index.html qui elle marche quand on le précise dans l'url.
+- Le problème se situe donc dans le fait que quand on tape l'adresse http://www.formation.lab , le serveur ne nous renvoie pas par défaut vers la page index.html . Le serveur apache n'est pas configuré pour rediriger la requête vers cette page par défaut.
 
 ### Résolution du problème
 
-- On va maintenant aller voir le chemin du fichier index.html qui est var/www/html/index.html et on va aller modifier le fichier apache2.conf pour qu'il renvoie vers cette adresse là meme quand on précise pas le /index.html 
+- On va maintenant aller voir le chemin du fichier index.html qui est var/www/html/index.html et on va aller modifier le fichier apache2.conf pour qu'il renvoie vers cette adresse là meme quand on précise pas le /index.html . On va rajouter ces 5 dernières ligne pour que cela fonctionne. 
 <br><img width="468" alt="Capture d’écran 2023-12-16 à 22 10 32" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/f752cfed-1798-41c3-aeb6-6d7676efe108">
 <br>
 
