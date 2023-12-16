@@ -22,7 +22,7 @@ Problème: Le site web interne de l'entreprise qui vous consulte a toujours ét�
 
 
 ### Description du problème 1
-- Suite aux diagnostics ci dessus, on peut voir que le problème est que le serveur apache ne peut pas se lancer à cause au fait qu'il manque le dossier mods-enabled alors que celui-ci contient des modules essentiel à apache, apache2 ne peut donc pas se lancer.
+- Suite aux diagnostics ci dessus, on peut voir que le problème est que le serveur apache ne peut pas se lancer à cause du fait qu'il manque le dossier mods-enabled alors que celui-ci contient des modules essentiel à apache, apache2 ne peut donc pas se lancer.
 
 ### Résolution du problème 1
 - Pour résoudre ce premier problème, on va créer le répertoire mods-enabled et on va avec entrer les commandes a2enmod mpm_prefork,
