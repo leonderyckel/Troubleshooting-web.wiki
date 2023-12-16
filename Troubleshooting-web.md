@@ -47,10 +47,11 @@ On voit que c'est le port 8080 qui est inscrit ce qui confirme bien la réponse 
 Après avoir régler les problèmes pour qu'apache puisse se lancer, on se rend compte que le links ne marche toujours pas. Suite aux nouveau diagnostic ci-dessus, on se rend compte qu'apache n'écoute pas sur le port 80 mais sur un autre port, le links ne peut donc pas marcher quand on fait un http://www.formation.lab car il va utiliser le protocole http utilise port 80 par défaut.
 
 ### Résolution du probème 2
-- Pour régler cela on va donc aller modifier le fichier de configuration apache2.conf
-<img width="479" alt="Capture d’écran 2023-12-16 à 19 23 39" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/4faa7049-f29f-474c-a17b-0ecace589e32">
+- Pour régler cela on va donc aller modifier le fichier de configuration apache2.conf . On va changer le 8080 par 80 
+<br><img width="479" alt="Capture d’écran 2023-12-16 à 19 23 39" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/4faa7049-f29f-474c-a17b-0ecace589e32">
+- On va ensuite refaire un links http://www.formation.lab et on voit que désormais la page s'ouvre bien avec un message de confirmation!
+<br><img width="709" alt="Capture d’écran 2023-12-16 à 19 24 20" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/f250815c-168c-47e2-ac44-789050dcc250">
 
-<img width="709" alt="Capture d’écran 2023-12-16 à 19 24 20" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/f250815c-168c-47e2-ac44-789050dcc250">
 
 
 
