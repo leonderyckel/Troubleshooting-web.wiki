@@ -29,16 +29,35 @@ Problème: Le site web interne de l'entreprise qui vous consulte a toujours ét�
 - On peut voir aussi que le fichier apache2.conf n'est pas configurer de la bonne manière, le port précisé n'est pas correct.
 
 
+
 ### Résolution du probème 1
-- Pour résoudre ce premier problème, on va créer le répertoire mods-enabled et on va avec entrer les commandes a2enmod mpm_prefork et
-a2enmod authz_core pour charger les modules nécessaire.
+- Pour résoudre ce premier problème, on va créer le répertoire mods-enabled et on va avec entrer les commandes a2enmod mpm_prefork,
+a2enmod authz_core, a2enmod dir, a2enmod mime pour charger les modules nécessaire.
 <br><img width="525" alt="Capture d’écran 2023-12-15 à 22 58 11" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/eb63141d-9831-4b86-97ac-6c17cecd4ffa">
 - Ensuite, On va modifier le fichier apache2.conf et changer le port 8080 en port 80 pour pouvoir utiliser le protocle http par défaut.
 <br><img width="717" alt="Capture d’écran 2023-12-16 à 15 32 58" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/fbaacf00-f595-42e8-8755-0aa297bdb169">
 
+### Collecte des symptômes/Outils utilisé du problème 2
+- Après avoir fait les modifications ci-dessus, on va lancer le serveur apache2 qui se lance sans problème cette fois-ci et on va réessayer de faire un links sur http://www.formation.lab
+<br><img width="470" alt="Capture d’écran 2023-12-15 à 21 12 23" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/d9dd4d12-2862-4f42-ad1d-ab2b26f92890">
+<br> On voit que ca ne marche toujours pas, la connexion est refusé de nouveau. 
+
+-***Netstat:*** On va donc faire un netstat -a sur la machine www pour voir ce qu'il s'y passe. La commande netstat -a est utilisée pour afficher tous les sockets en écoute ainsi que toutes les connexions établies sur le serveur. Cette commande va nous permettre aussi de voir sur quel port apache écoute.
+ <br><img width="710" alt="Capture d’écran 2023-12-16 à 19 02 05" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/e1ec5b67-a17e-4f6a-a131-4760a2230b60">
+<br> On voit bien qu'il y a un problème car apache n'écoute pas sur http ( port 80) mais sur http-alt (port 8080). Le links ne peut donc pas march
+<img width="487" alt="Capture d’écran 2023-12-16 à 19 23 21" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/58af2949-efdd-414c-8faa-ee4901f77cb1">
+er car avec http on va utiliser le port 80 par défaut sur lequel apache n'écoute donc pas. 
+
 ### Description du problème 2
-- Après avoir fait les modifications ci-dessus, on va résseayer de faire un links sur http://www.formation.lab
-<br><img width="717" alt="Capture d’écran 2023-12-16 à 15 36 39" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/741c4e0f-04b9-42fb-ae21-d0cf20b2dc2f">
+Après avoir régler les problèmes pour qu'apache puisse se lancer, on se rend compte que le links ne marche toujours pas. Suite aux nouveau diagnostic ci-dessus, on se rend compte qu'apache n'écoute pas sur le port 80 mais sur un autre port le links ne peut donc pas marcher quand on fait un http://formation.lab car il va utiliser le port 80 par défaut.
+
+### Résolution du probème 2
+
+<img width="479" alt="Capture d’écran 2023-12-16 à 19 23 39" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/4faa7049-f29f-474c-a17b-0ecace589e32">
+
+<img width="709" alt="Capture d’écran 2023-12-16 à 19 24 20" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/f250815c-168c-47e2-ac44-789050dcc250">
+
+
 
 # Scénario 2
 - Problème: La page d'accueil du site web interne de l'entreprise qui vous consulte a toujours été accessible depuis www.formation.lab ou encore 192.168.0.4. Aujourd'hui, ce lien ne donne plus de résultats.... Étrange car le site reste pourtant accessible via 192.168.0.4/index.html.  Qu'a-t-il pu se passer ?
