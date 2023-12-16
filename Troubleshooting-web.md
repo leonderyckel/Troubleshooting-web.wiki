@@ -33,6 +33,12 @@ Problème: Le site web interne de l'entreprise qui vous consulte a toujours ét�
 - Pour résoudre ce premier problème, on va créer le répertoire mods-enabled et on va avec entrer les commandes a2enmod mpm_prefork et
 a2enmod authz_core pour charger les modules nécessaire.
 <br><img width="525" alt="Capture d’écran 2023-12-15 à 22 58 11" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/eb63141d-9831-4b86-97ac-6c17cecd4ffa">
+- Ensuite, On va modifier le fichier apache2.conf et changer le port 8080 en port 80 pour pouvoir utiliser le protocle http par défaut.
+<br><img width="717" alt="Capture d’écran 2023-12-16 à 15 32 58" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/fbaacf00-f595-42e8-8755-0aa297bdb169">
+
+### Description du problème 2
+- Après avoir fait les modifications ci-dessus, on va résseayer de faire un links sur http://www.formation.lab
+<br><img width="717" alt="Capture d’écran 2023-12-16 à 15 36 39" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/741c4e0f-04b9-42fb-ae21-d0cf20b2dc2f">
 
 # Scénario 2
 - Problème: La page d'accueil du site web interne de l'entreprise qui vous consulte a toujours été accessible depuis www.formation.lab ou encore 192.168.0.4. Aujourd'hui, ce lien ne donne plus de résultats.... Étrange car le site reste pourtant accessible via 192.168.0.4/index.html.  Qu'a-t-il pu se passer ?
