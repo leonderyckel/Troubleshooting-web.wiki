@@ -19,16 +19,10 @@ Problème: Le site web interne de l'entreprise qui vous consulte a toujours ét�
 <br><img width="490" alt="Capture d’écran 2023-12-15 à 21 22 12" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/031c3586-d63e-407f-b714-443b1ca1d831">
 <br> Le lancement d'apache ne fonctionne pas et nous retourne qu'il y a un problème dans la config.
 <br> On va donc aller voir dans les fichiers de configuration pour voir ou se trouve le problème. Premièrement, on voit que le dossier mods-enabled n'existe pas.
-<br> Ensuite on voit que apache écoute sur le port 8080
-<br><img width="547" alt="Capture d’écran 2023-12-16 à 15 25 52" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/8e9d88ed-6f9b-45d8-8f39-22d4bdb4de92">
-<br> Ce port n'est pas vraiment adapté à la façon dont on veut utiliser apache. Normalement on utilise le port 80 pour utiliser http par défaut et ne pas avoir à préciser le port quand on entre l'url depuis un poste.
 
 
 ### Description du problème 1
 - Suite aux diagnostics ci desssus, on peut voir que le premier est que le dossiers mods-enabled n'existe pas alors que celui-ci contient les modules d'apache, apache2 ne peut donc pas se lancer.
-- On peut voir aussi que le fichier apache2.conf n'est pas configurer de la bonne manière, le port précisé n'est pas correct.
-
-
 
 ### Résolution du probème 1
 - Pour résoudre ce premier problème, on va créer le répertoire mods-enabled et on va avec entrer les commandes a2enmod mpm_prefork,
@@ -44,15 +38,16 @@ a2enmod authz_core, a2enmod dir, a2enmod mime pour charger les modules nécessai
 
 -***Netstat:*** On va donc faire un netstat -a sur la machine www pour voir ce qu'il s'y passe. La commande netstat -a est utilisée pour afficher tous les sockets en écoute ainsi que toutes les connexions établies sur le serveur. Cette commande va nous permettre aussi de voir sur quel port apache écoute.
  <br><img width="710" alt="Capture d’écran 2023-12-16 à 19 02 05" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/e1ec5b67-a17e-4f6a-a131-4760a2230b60">
-<br> On voit bien qu'il y a un problème car apache n'écoute pas sur http ( port 80) mais sur http-alt (port 8080). Le links ne peut donc pas march
-<img width="487" alt="Capture d’écran 2023-12-16 à 19 23 21" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/58af2949-efdd-414c-8faa-ee4901f77cb1">
-er car avec http on va utiliser le port 80 par défaut sur lequel apache n'écoute donc pas. 
+<br> On voit bien qu'il y a un problème car apache n'écoute pas sur http (port 80) mais sur http-alt (port 8080). Le links ne peut donc pas marcher car il utilise le protocole http, protcole sur lequel apache n'écoute pas.
+<br> On va vérifier cela en allant dans le fichier de configuration /etc/apache2/apache2.conf
+<br><img width="487" alt="Capture d’écran 2023-12-16 à 19 23 21" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/58af2949-efdd-414c-8faa-ee4901f77cb1">
+On voit que c'est le port 8080 qui est inscrit ce qui confirme bien la réponse du nestat -a
 
 ### Description du problème 2
-Après avoir régler les problèmes pour qu'apache puisse se lancer, on se rend compte que le links ne marche toujours pas. Suite aux nouveau diagnostic ci-dessus, on se rend compte qu'apache n'écoute pas sur le port 80 mais sur un autre port le links ne peut donc pas marcher quand on fait un http://formation.lab car il va utiliser le port 80 par défaut.
+Après avoir régler les problèmes pour qu'apache puisse se lancer, on se rend compte que le links ne marche toujours pas. Suite aux nouveau diagnostic ci-dessus, on se rend compte qu'apache n'écoute pas sur le port 80 mais sur un autre port, le links ne peut donc pas marcher quand on fait un http://www.formation.lab car il va utiliser le protocole http utilise port 80 par défaut.
 
 ### Résolution du probème 2
-
+- Pour régler cela on va donc aller modifier le fichier de configuration apache2.conf
 <img width="479" alt="Capture d’écran 2023-12-16 à 19 23 39" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/4faa7049-f29f-474c-a17b-0ecace589e32">
 
 <img width="709" alt="Capture d’écran 2023-12-16 à 19 24 20" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/f250815c-168c-47e2-ac44-789050dcc250">
