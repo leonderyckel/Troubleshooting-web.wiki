@@ -60,6 +60,7 @@ Après avoir régler les problèmes pour qu'apache puisse se lancer, on se rend 
 -***Links:*** Pour vérifier le problème décrit ci dessus, on va faire un links http://www.formation.lab/index.html et on voit que ca marche sans problème on arrive bien sur la page. Par contre, quand on fait seulement un links http://www.formation.lab on tombe sur cette erreur:
 <br><img width="729" alt="Capture d’écran 2023-12-16 à 21 46 01" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/5af301e6-29d0-49a7-ae7a-dc1510c0bed0">
 <br> On nous dit que l'url n'a pas été trouvé sur le serveur.
+
 -***Wireshark:*** On va donc utiliser wireshark qui permet de voir en détail les erreurs qu'il y a avec des paquets.
 <br><img width="838" alt="Capture d’écran 2023-12-16 à 21 58 35" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/824fd5e9-dafa-4a96-af91-239f0a26c0bd">
 <br> On voit dans le paquet http que le serveur ne trouve pas l'adresse et nous renvoie la page html de l'erreur 404
