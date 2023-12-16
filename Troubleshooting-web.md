@@ -11,7 +11,7 @@ Problème: Le site web interne de l'entreprise qui vous consulte a toujours ét�
 <br><img width="470" alt="Capture d’écran 2023-12-15 à 21 12 23" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/d9dd4d12-2862-4f42-ad1d-ab2b26f92890">
 <br> Comme on pouvait s'y attendre, links ne marche pas sur le site interne et nous dit que la connexion est refusé.
 
-- ***Wireshark:*** Pour aller plus loin, on va analyser ce qu'il se passe sur le www quand on fait le links ci dessus. 
+- ***Wireshark:*** Wireshark permet d'analyser les différents paquets envoyer sur une interface réseau. Pour aller plus loin, on va analyser ce qu'il se passe sur le www quand on fait le links ci dessus. 
 <br><img width="1364" alt="Capture d’écran 2023-12-15 à 21 36 20" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/25dfc530-95fb-4c6c-8e12-25ff7b1e3b8c">
 <br> Ici, on voit les requetes tcp ou le poste client essaye d'ouvrir la connexion et on voit directement les flags RST/ACK. Ces flags sont utilisés pour fermer une connexion de manière abrupte et envoyé depuis la machine www (192.168.0.4)
 
@@ -53,3 +53,27 @@ Après avoir régler les problèmes pour qu'apache puisse se lancer, on se rend 
 
 # Scénario 2
 - Problème: La page d'accueil du site web interne de l'entreprise qui vous consulte a toujours été accessible depuis www.formation.lab ou encore 192.168.0.4. Aujourd'hui, ce lien ne donne plus de résultats.... Étrange car le site reste pourtant accessible via 192.168.0.4/index.html.  Qu'a-t-il pu se passer ?
+
+### Collecte des symptômes/Outils utilisé
+- On va d'abord activer le dhcp pour que le poste client puisse avoir une adresse ip et ensuite on va activer les services dns (résolveur et soa) et le serveur apache sur la machine www. Tout se passe sans problème
+
+-***Links:*** Pour vérifier le problème décrit ci dessus, on va faire un links http://www.formation.lab/index.html et on voit que ca marche sans problème on arrive bien sur la page. Par contre, quand on fait seulement un links http://www.formation.lab on tombe sur cette erreur:
+<br><img width="729" alt="Capture d’écran 2023-12-16 à 21 46 01" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/5af301e6-29d0-49a7-ae7a-dc1510c0bed0">
+<br> On nous dit que l'url n'a pas été trouvé sur le serveur.
+-***Wireshark:*** On va donc utiliser wireshark qui permet de voir en détail les erreurs qu'il y a avec des paquets.
+<br><img width="838" alt="Capture d’écran 2023-12-16 à 21 58 35" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/824fd5e9-dafa-4a96-af91-239f0a26c0bd">
+<br> On voit dans le paquet http que le serveur ne trouve pas l'adresse et nous renvoie une erreur 404
+
+### Description du problème
+- Le problème se situe donc dans le fait que quand on tappe l'addresse http://www.formation.lab , le serveur ne nous renvoie pas par défaut vers la page index.html qui elle marche quand on le précise dans l'url.
+
+### Résolution du problème
+
+- On va maintenant aller voir le chemin du fichier index.html qui est var/www/html/index.html et on va aller modifier le fichier apache2.conf pour qu'il renvoie vers cette adresse là meme quand on précise pas le /index.html 
+<br><img width="468" alt="Capture d’écran 2023-12-16 à 22 10 32" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/f752cfed-1798-41c3-aeb6-6d7676efe108">
+<br>
+
+- Ensuite on va faire un links http://www.formation.lab et on peut voir que ca marche avec succès.
+<br><img width="713" alt="Capture d’écran 2023-12-16 à 22 11 17" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/545b4ee6-8242-4409-a80f-e64a8a03f71d">
+- Petite confirmation avec wireshark. Le paquet http venant du serveur nous dit que tout est ok (status code 200)
+<br><img width="682" alt="Capture d’écran 2023-12-16 à 22 12 28" src="https://github.com/leonderyckel/Troubleshooting-web/assets/147375760/749828d1-7a27-4f39-828d-ed0ebb4a284f">
